@@ -147,6 +147,33 @@ def compute_policy_gradient_loss(
 
     if importance_reweighting_method == "none":
         per_token_policy_gradient_loss = - raw_rewards_or_advantages * policy_log_probs
+        return per_token_policy_gradient_loss, metadata
+
+    if old_log_probs is None:
+        raise ValueError("old_log_probs must be provided")
+    log_importance_weights = policy_log_probs - old_log_probs
+    importance_weights = torch.exp(log_importance_weights)
+    # NOTE: technically, the importance weight could be stopgrad(exp(policy_log_probs - old_log_probs)), and the full expression stopgrad(exp(policy_log_probs - old_log_probs)) * policy_log_probs instead of exp(policy_log_probs - old_log_probs) alone. Since their derivatives with respect to policy_log_probs are identical, we use the Eq. (56) objective directly here.
+
+    if importance_reweighting_method == "noclip":
+        per_token_policy_gradient_loss = - raw_rewards_or_advantages * importance_weights
+        return per_token_policy_gradient_loss, metadata
+
+    assert cliprange is not None
+    if importance_reweighting_method == "grpo":
+        per_token_policy_gradient_loss = - torch.min(
+            raw_rewards_or_advantages * importance_weights,
+            raw_rewards_or_advantages * importance_weights.clamp(1-cliprange, 1+cliprange),
+        )
+    elif importance_reweighting_method == "gspo":
+        assert response_mask is not None
+        gspo_weights = torch.exp(
+            torch.sum(log_importance_weights * response_mask, dim=1, keepdim=True) / torch.sum(response_mask, dim=1, keepdim=True).clamp(min=1)
+        ).expand_as(policy_log_probs)
+        per_token_policy_gradient_loss = - torch.min(
+            raw_rewards_or_advantages * gspo_weights,
+            raw_rewards_or_advantages * gspo_weights.clamp(1-cliprange, 1+cliprange),
+        )
     else:
         raise NotImplementedError
 
