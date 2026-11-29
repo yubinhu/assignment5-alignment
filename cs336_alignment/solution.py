@@ -238,10 +238,10 @@ def grpo_train_step(
         advantage_normalizer=advantage_normalizer,
     )
     # Pruning
-    prunable = [a==0 for a in advantages]
-    pruned_repeated_prompts = [repeated_prompts[i] for i in range(len(repeated_prompts)) if not prunable[i]]
-    pruned_rollout_responses = [rollout_responses[i] for i in range(len(rollout_responses)) if not prunable[i]]
-    pruned_advantages = torch.tensor([advantages[i] for i in range(len(advantages)) if not prunable[i]], device=device)
+    keep_indices = [i for i, a in enumerate(advantages) if a != 0]
+    pruned_repeated_prompts = [repeated_prompts[i] for i in keep_indices]
+    pruned_rollout_responses = [rollout_responses[i] for i in keep_indices]
+    pruned_advantages = torch.tensor([advantages[i] for i in keep_indices], device=device)
 
     # Microbatches
     microbatch_size = int(math.ceil(len(repeated_prompts) / gradient_accumulation_steps))
