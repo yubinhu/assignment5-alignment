@@ -151,6 +151,7 @@ def compute_policy_gradient_loss(
 
     if old_log_probs is None:
         raise ValueError("old_log_probs must be provided")
+    assert old_log_probs.shape == policy_log_probs.shape
     log_importance_weights = policy_log_probs - old_log_probs
     importance_weights = torch.exp(log_importance_weights)
     # NOTE: technically, the importance weight could be stopgrad(exp(policy_log_probs - old_log_probs)), and the full expression stopgrad(exp(policy_log_probs - old_log_probs)) * policy_log_probs instead of exp(policy_log_probs - old_log_probs) alone. Since their derivatives with respect to policy_log_probs are identical, we use the Eq. (56) objective directly here.
@@ -237,56 +238,70 @@ def grpo_train_step(
         advantage_eps=advantage_eps,
         advantage_normalizer=advantage_normalizer,
     )
-    # Pruning
+    # Initiation
+    loss = torch.zeros(1, device=device)
+    meta: dict[str, Tensor | float] = {**crr_meta, **cgnr_meta}
+    # Pruning based on advantages
     keep_indices = [i for i, a in enumerate(advantages) if a != 0]
+    if not keep_indices:
+        # Empty batch
+        return loss, meta
     pruned_repeated_prompts = [repeated_prompts[i] for i in keep_indices]
     pruned_rollout_responses = [rollout_responses[i] for i in keep_indices]
-    pruned_advantages = torch.tensor([advantages[i] for i in keep_indices], device=device)
+    pruned_advantages = advantages[keep_indices].to(device)
+
+    # Tokenize
+    tokenization_output = tokenize_prompt_and_output(pruned_repeated_prompts, pruned_rollout_responses, tokenizer)
+
+    # Deal with old_log_probs if it exists
+    if old_log_probs is not None:
+        pruned_old_log_probs = old_log_probs[keep_indices]
+        pruned_old_log_probs = pruned_old_log_probs[:, :tokenization_output['input_ids'].shape[1]] # slice old log prob in case longest sequence got pruned. 
 
     # Microbatches
     microbatch_size = int(math.ceil(len(repeated_prompts) / gradient_accumulation_steps))
-    loss = torch.zeros(1, device=device)
-    meta: dict[str, Tensor | float] = {**crr_meta, **cgnr_meta}
     response_entropy = 0
     response_tokens = 0
     clipped_tokens = 0
     clipped_total_tokens = 0
     for i in range(gradient_accumulation_steps):
-        inputs_microbatch = pruned_repeated_prompts[i*microbatch_size:i*microbatch_size+microbatch_size]
-        responses_microbatch = pruned_rollout_responses[i*microbatch_size:i*microbatch_size+microbatch_size]
         advantages_microbatch = pruned_advantages[i*microbatch_size:i*microbatch_size+microbatch_size]
-        if not inputs_microbatch:
+        this_batch_size = len(advantages_microbatch)
+        if this_batch_size == 0:
             continue
+        response_mask_microbatch = tokenization_output['response_mask'][i*microbatch_size:i*microbatch_size+microbatch_size].to(device)
+        input_ids_microbatch = tokenization_output['input_ids'][i*microbatch_size:i*microbatch_size+microbatch_size].to(device)
+        labels_microbatch = tokenization_output['labels'][i*microbatch_size:i*microbatch_size+microbatch_size].to(device)
+        if old_log_probs is not None:
+            old_log_probs_microbatch = pruned_old_log_probs[i*microbatch_size:i*microbatch_size+microbatch_size].to(device)
 
-        tokenization_output = tokenize_prompt_and_output(inputs_microbatch, responses_microbatch, tokenizer)
-        # Tokenization creates CPU tensors; transfer the whole batch, including
-        # labels and masks, before combining it with model outputs.
-        tokenization_output = {key: value.to(device) for key, value in tokenization_output.items()}
-        response_mask = tokenization_output['response_mask']
-        log_probs_output = get_response_log_probs(model, tokenization_output['input_ids'], tokenization_output['labels'], return_token_entropy=True)
+        # Calculate log probs
+        log_probs_output = get_response_log_probs(model, input_ids_microbatch, labels_microbatch, return_token_entropy=True)
 
         # Entropy logging
-        response_entropy += (log_probs_output['token_entropy'] * response_mask).sum().detach()
-        response_tokens += response_mask.sum()
+        response_entropy += (log_probs_output['token_entropy'] * response_mask_microbatch).sum().detach()
+        response_tokens += response_mask_microbatch.sum()
 
+        # Calculate loss
         per_token_pg_loss, cpgl_meta = compute_policy_gradient_loss(
             advantages_microbatch, log_probs_output['log_probs'],
             importance_reweighting_method=importance_reweighting_method,
             cliprange=cliprange,
-            response_mask=response_mask,
+            response_mask=response_mask_microbatch,
+            old_log_probs=old_log_probs_microbatch if old_log_probs is not None else None
         )
         # Clip-fraction logging
         if "clipped_tokens" in cpgl_meta:
             clipped_tokens += cpgl_meta["clipped_tokens"].detach()
             clipped_total_tokens += cpgl_meta["total_tokens"].detach()
         microbatch_loss = aggregate_loss_across_microbatch(
-            per_token_pg_loss, response_mask,
+            per_token_pg_loss, response_mask_microbatch,
             loss_normalization=loss_normalization,
             normalization_constant=normalization_constant,
         )
         # microbatch adjustement
         if loss_normalization == "sequence":
-            microbatch_loss *= (len(inputs_microbatch) / len(repeated_prompts))
+            microbatch_loss *= (this_batch_size / len(repeated_prompts))
         microbatch_loss.backward()
         loss += microbatch_loss.detach() # only for logging
 
