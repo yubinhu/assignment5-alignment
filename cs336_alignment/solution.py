@@ -262,8 +262,7 @@ def grpo_train_step(
     microbatch_size = int(math.ceil(len(repeated_prompts) / gradient_accumulation_steps))
     response_entropy = 0
     response_tokens = 0
-    clipped_tokens = 0
-    clipped_total_tokens = 0
+    clipped_tokens = None
     for i in range(gradient_accumulation_steps):
         advantages_microbatch = pruned_advantages[i*microbatch_size:i*microbatch_size+microbatch_size]
         this_batch_size = len(advantages_microbatch)
@@ -292,8 +291,8 @@ def grpo_train_step(
         )
         # Clip-fraction logging
         if "clipped_tokens" in cpgl_meta:
-            clipped_tokens += cpgl_meta["clipped_tokens"].detach()
-            clipped_total_tokens += cpgl_meta["total_tokens"].detach()
+            mb_clipped = cpgl_meta["clipped_tokens"].detach()
+            clipped_tokens = mb_clipped if clipped_tokens is None else clipped_tokens + mb_clipped
         microbatch_loss = aggregate_loss_across_microbatch(
             per_token_pg_loss, response_mask_microbatch,
             loss_normalization=loss_normalization,
@@ -311,8 +310,8 @@ def grpo_train_step(
     optimizer.zero_grad()
 
     meta["avg_token_entropy"] = response_entropy / response_tokens if response_tokens else 0
-    if clipped_total_tokens:
-        meta["importance_weight_clip_fraction"] = clipped_tokens / clipped_total_tokens
+    if clipped_tokens is not None and response_tokens:
+        meta["importance_weight_clip_fraction"] = clipped_tokens / response_tokens
 
     return loss, meta
 
