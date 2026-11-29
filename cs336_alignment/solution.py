@@ -70,7 +70,7 @@ def get_response_log_probs(
 ) -> dict[str, torch.Tensor]:
     model_output: CausalLMOutputWithCrossAttentions = model(input_ids)
     result: dict[str, torch.Tensor] = {}
-
+    assert model_output.logits is not None
     log_prob = torch.log_softmax(model_output.logits, dim=-1)
     result["log_probs"] = log_prob.gather(-1, labels[:, :, None]).squeeze(-1)
 

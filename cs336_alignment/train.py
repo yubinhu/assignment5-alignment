@@ -3,7 +3,7 @@ from pathlib import Path
 from cs336_alignment.vllm_utils import VLLMCompletion, VLLMServer
 from cs336_alignment.checkpoint import get_model_and_tokenizer
 from cs336_alignment.drgrpo_grader import r1_zero_reward_fn, question_only_reward_fn
-from cs336_alignment.solution import grpo_train_step, load_gsm8k_examples, compute_rollout_rewards
+from cs336_alignment.solution import get_response_log_probs, grpo_train_step, load_gsm8k_examples, compute_rollout_rewards, tokenize_prompt_and_output
 import torch
 import random
 import wandb
@@ -42,16 +42,20 @@ parser.add_argument("--gradient-accumulation-steps", type=int, default=32)
 parser.add_argument("--max-grad-norm", type=float, default=1.0)
 parser.add_argument("--n-train-examples", type=int, default=6400)
 parser.add_argument("--n-valid-examples", type=int, default=1024)
+parser.add_argument("--rollout-batch-size", type=int, default=256)
 parser.add_argument("--train-batch-size", type=int, default=256)
 parser.add_argument("--group-size", type=int, default=8)
 parser.add_argument("--baseline", choices=("mean", "none"), default="mean")
 parser.add_argument("--advantage-normalizer", choices=("std", "none", "mean"), default="std")
+parser.add_argument("--importance-reweighting-method", choices=("none", "noclip", "grpo", "gspo"), default="none")
+parser.add_argument("--cliprange", type=float, default=None)
 parser.add_argument("--loss-normalization", choices=("sequence", "constant"), default="sequence")
 parser.add_argument("--normalization-constant", type=int)
 parser.add_argument("--run-name", default=f"exp")
-parser.add_argument("--steps", type=int, default=200)
+parser.add_argument("--rollout-steps", type=int, default=200)
 parser.add_argument("--seed", type=int, default=random.randint(0, 10000))
 args = parser.parse_args()
+assert args.rollout_batch_size % args.train_batch_size == 0 and args.train_batch_size % args.group_size == 0
 if args.loss_normalization == "constant" and (
     args.normalization_constant is None or args.normalization_constant <= 0
 ):
@@ -84,7 +88,7 @@ train_examples = load_gsm8k_examples(args.train_file_path)[:args.n_train_example
 valid_examples = load_gsm8k_examples(args.valid_file_path)[:args.n_valid_examples]
 valid_prompts = [prompt.format(question=example[0]) for example in valid_examples]
 valid_ground_truths = [example[1] for example in valid_examples]
-groups_per_batch = args.train_batch_size // args.group_size
+groups_per_batch = args.rollout_batch_size // args.group_size
 
 sample_param = {
     "temperature": 1.0,
@@ -109,7 +113,7 @@ def evaluate(step):
     responses = server.generate_completions(
         valid_prompts,
         sample_param_valid,
-        batch_size=args.train_batch_size,
+        batch_size=args.rollout_batch_size,
     )
     _, meta = compute_rollout_rewards(
         reward_fn, [response.text for response in responses], valid_ground_truths
@@ -124,7 +128,7 @@ try:
     server.start()
     server.init_weight_sync(args.training_device)
 
-    for i in range(args.steps):
+    for i in range(args.rollout_steps):
         # Sync weights
         server.sync_policy_weights(policy)
 
@@ -143,18 +147,35 @@ try:
             batch_prompts, 
             sample_param
         )
+        rollout_responses = [response.text for response in vllm_out]
+
+        # Calculate old log prob
+        with torch.no_grad():
+            tokenizer_out = tokenize_prompt_and_output(repeated_prompts, rollout_responses, tokenizer)
+            old_log_probs = get_response_log_probs(policy, tokenizer_out["input_ids"].to(args.training_device), tokenizer_out["labels"].to(args.training_device))["log_probs"]
 
         # Train
-        loss, meta = grpo_train_step(
-            policy, tokenizer, opitimizer, args.gradient_accumulation_steps, args.max_grad_norm, reward_fn, repeated_prompts, [response.text for response in vllm_out], repeated_truths, args.group_size,
-            baseline=args.baseline,
-            advantage_normalizer=args.advantage_normalizer,
-            loss_normalization=args.loss_normalization,
-            normalization_constant=args.normalization_constant,
-        )
-
+        step_metrics: dict[str, list[float]] = {}
+        for j in range(0, len(repeated_prompts), args.train_batch_size):
+            loss, chunk_meta = grpo_train_step(
+                policy, tokenizer, opitimizer, args.gradient_accumulation_steps, args.max_grad_norm, reward_fn, 
+                repeated_prompts[j:j+args.train_batch_size], 
+                rollout_responses[j:j+args.train_batch_size], 
+                repeated_truths[j:j+args.train_batch_size], 
+                args.group_size,
+                baseline=args.baseline,
+                advantage_normalizer=args.advantage_normalizer,
+                importance_reweighting_method=args.importance_reweighting_method,
+                old_log_probs=old_log_probs[j:j+args.train_batch_size],
+                cliprange=args.cliprange,
+                loss_normalization=args.loss_normalization,
+                normalization_constant=args.normalization_constant,
+            )
+            chunk_meta["loss"] = loss.item()
+            for key, value in chunk_meta.items():
+                step_metrics.setdefault(key, []).append(value.item() if isinstance(value, torch.Tensor) else float(value))
+        meta: dict[str, object] = {k: sum(v) / len(v) for k, v in step_metrics.items()}
         meta["cutoff_rate"] = sum([response.finish_reason == "length" for response in vllm_out]) / len(vllm_out)
-        meta["loss"] = loss.item()
         if i % 40 == 0:
             meta["generations"] = generation_table(
                 i, repeated_prompts[:16], vllm_out[:16], repeated_truths[:16]
@@ -162,7 +183,7 @@ try:
         train_meta = {f"train/{key}": value for key, value in meta.items()}
         run.log(train_meta, step=i)
     server.sync_policy_weights(policy)
-    evaluate(args.steps)
+    evaluate(args.rollout_steps)
 
 finally:
     server.stop()
