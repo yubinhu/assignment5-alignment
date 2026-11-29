@@ -161,21 +161,27 @@ def compute_policy_gradient_loss(
 
     assert cliprange is not None
     if importance_reweighting_method == "grpo":
-        per_token_policy_gradient_loss = - torch.min(
-            raw_rewards_or_advantages * importance_weights,
-            raw_rewards_or_advantages * importance_weights.clamp(1-cliprange, 1+cliprange),
-        )
+        unclipped = raw_rewards_or_advantages * importance_weights
+        clipped = raw_rewards_or_advantages * importance_weights.clamp(1 - cliprange, 1 + cliprange)
+        per_token_policy_gradient_loss = - torch.min(unclipped, clipped)
     elif importance_reweighting_method == "gspo":
         assert response_mask is not None
         gspo_weights = torch.exp(
             torch.sum(log_importance_weights * response_mask, dim=1, keepdim=True) / torch.sum(response_mask, dim=1, keepdim=True).clamp(min=1)
         ).expand_as(policy_log_probs)
-        per_token_policy_gradient_loss = - torch.min(
-            raw_rewards_or_advantages * gspo_weights,
-            raw_rewards_or_advantages * gspo_weights.clamp(1-cliprange, 1+cliprange),
-        )
+        unclipped = raw_rewards_or_advantages * gspo_weights
+        clipped = raw_rewards_or_advantages * gspo_weights.clamp(1 - cliprange, 1 + cliprange)
+        per_token_policy_gradient_loss = - torch.min(unclipped, clipped)
     else:
         raise NotImplementedError
+
+    # Metrics tracking
+    if response_mask is not None:
+        # Clip fraction is not meaningful when response mask is not provided
+        is_clipped = (clipped < unclipped).detach()
+        mask_bool = response_mask.bool()
+        metadata["clipped_tokens"] = (is_clipped & mask_bool).sum()
+        metadata["total_tokens"] = mask_bool.sum()
 
     return per_token_policy_gradient_loss, metadata
 
@@ -243,6 +249,8 @@ def grpo_train_step(
     meta: dict[str, Tensor | float] = {**crr_meta, **cgnr_meta}
     response_entropy = 0
     response_tokens = 0
+    clipped_tokens = 0
+    clipped_total_tokens = 0
     for i in range(gradient_accumulation_steps):
         inputs_microbatch = pruned_repeated_prompts[i*microbatch_size:i*microbatch_size+microbatch_size]
         responses_microbatch = pruned_rollout_responses[i*microbatch_size:i*microbatch_size+microbatch_size]
@@ -267,9 +275,10 @@ def grpo_train_step(
             cliprange=cliprange,
             response_mask=response_mask,
         )
-        # Average microbatch statistics
-        for key, value in cpgl_meta.items():
-            meta[key] = meta.get(key, 0.0) + value / gradient_accumulation_steps
+        # Clip-fraction logging
+        if "clipped_tokens" in cpgl_meta:
+            clipped_tokens += cpgl_meta["clipped_tokens"].detach()
+            clipped_total_tokens += cpgl_meta["total_tokens"].detach()
         microbatch_loss = aggregate_loss_across_microbatch(
             per_token_pg_loss, response_mask,
             loss_normalization=loss_normalization,
@@ -287,6 +296,8 @@ def grpo_train_step(
     optimizer.zero_grad()
 
     meta["avg_token_entropy"] = response_entropy / response_tokens if response_tokens else 0
+    if clipped_total_tokens:
+        meta["importance_weight_clip_fraction"] = clipped_tokens / clipped_total_tokens
 
     return loss, meta
 
@@ -301,3 +312,6 @@ def grpo_train_step(
 
 # think_about_advantage_normalization
 # Normalizing by group std amplifies losses associated with problems that are almost always right and ones that are almost never right which has smaller standard deviations. Normalizing by group mean amplifies losses associated with harder problems (whose average reward would be smaller). Doing no advantages normalization keeps the objective bias free. For optimizing on tasks that are already successful with the policy 90+% of the times, std normalization may help. For a diverse task set where some tasks are saturated and some are not, mean normalization may help. For cases where the RL environment rewards closely approximate the end goal, no normalization keeps the policy unbiased. 
+
+# think_about_importance_reweighting
+# 
