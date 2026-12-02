@@ -150,9 +150,19 @@ try:
         rollout_responses = [response.text for response in vllm_out]
 
         # Calculate old log prob
-        with torch.no_grad():
-            tokenizer_out = tokenize_prompt_and_output(repeated_prompts, rollout_responses, tokenizer)
-            old_log_probs = get_response_log_probs(policy, tokenizer_out["input_ids"].to(args.training_device), tokenizer_out["labels"].to(args.training_device))["log_probs"]
+        old_log_probs = None
+        if args.importance_reweighting_method != "none":
+            with torch.no_grad():
+                tokenizer_out = tokenize_prompt_and_output(repeated_prompts, rollout_responses, tokenizer)
+                chunk_size = 32
+                old_log_probs = torch.cat([
+                    get_response_log_probs(
+                        policy,
+                        tokenizer_out["input_ids"][k:k+chunk_size].to(args.training_device),
+                        tokenizer_out["labels"][k:k+chunk_size].to(args.training_device),
+                    )["log_probs"].cpu()
+                    for k in range(0, len(repeated_prompts), chunk_size)
+                ], dim=0)
 
         # Train
         step_metrics: dict[str, list[float]] = {}
@@ -166,7 +176,7 @@ try:
                 baseline=args.baseline,
                 advantage_normalizer=args.advantage_normalizer,
                 importance_reweighting_method=args.importance_reweighting_method,
-                old_log_probs=old_log_probs[j:j+args.train_batch_size],
+                old_log_probs=old_log_probs[j:j+args.train_batch_size] if old_log_probs is not None else None,
                 cliprange=args.cliprange,
                 loss_normalization=args.loss_normalization,
                 normalization_constant=args.normalization_constant,

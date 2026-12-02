@@ -1,0 +1,135 @@
+[
+  {
+    "id": "2xq7cwpg",
+    "name": "dr_grpo-seed1-20261122-1422",
+    "seed": 1,
+    "state": "crashed",
+    "rows": 0,
+    "metric_counts": {},
+    "tables": []
+  },
+  {
+    "id": "dizcrgnt",
+    "name": "dr_grpo-seed2-20261122-1426",
+    "seed": 2,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 200,
+      "train/cutoff_rate": 200,
+      "train/generations": 5,
+      "train/grad_norm": 200,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_f5297709669d3dbeb2db.table.json",
+      "media/table/train/generations_120_589b4bc6663f65fcc0fb.table.json",
+      "media/table/train/generations_160_26558dd2e6db55d3e404.table.json",
+      "media/table/train/generations_40_0b97e9084a63c79a7a7c.table.json",
+      "media/table/train/generations_80_b7f35604be4215012cf3.table.json"
+    ]
+  },
+  {
+    "id": "7uc87qcv",
+    "name": "dr_grpo-seed3-20261122-1449",
+    "seed": 3,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 200,
+      "train/cutoff_rate": 200,
+      "train/generations": 5,
+      "train/grad_norm": 200,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_4f55e6a408fc6f8ab08a.table.json",
+      "media/table/train/generations_120_3a4914a5a6d89a84cc1c.table.json",
+      "media/table/train/generations_160_20f64a88c57b01b4b2be.table.json",
+      "media/table/train/generations_40_2d7241f54e2d66d1245b.table.json",
+      "media/table/train/generations_80_03f81a4f2697b5c9c112.table.json"
+    ]
+  },
+  {
+    "id": "c3pwld2g",
+    "name": "dr_grpo-seed4-20261122-1507",
+    "seed": 4,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 200,
+      "train/cutoff_rate": 200,
+      "train/generations": 5,
+      "train/grad_norm": 200,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_cdbbf0ac17735cd60fcc.table.json",
+      "media/table/train/generations_120_62b0682ac6291f6f17a2.table.json",
+      "media/table/train/generations_160_0f1e1864629b6f1d5869.table.json",
+      "media/table/train/generations_40_5ffccc4f4eb2ccbfc08a.table.json",
+      "media/table/train/generations_80_9aa7bf246b8e7941f02d.table.json"
+    ]
+  },
+  {
+    "id": "om6g3oxu",
+    "name": "dr_grpo-seed1-20261122-1706",
+    "seed": 1,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 200,
+      "train/cutoff_rate": 200,
+      "train/generations": 5,
+      "train/grad_norm": 200,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_6abe621d6e1ec511b165.table.json",
+      "media/table/train/generations_120_22b237e9519035ece5a4.table.json",
+      "media/table/train/generations_160_8d4222fee12ab07e17c4.table.json",
+      "media/table/train/generations_40_f6ac178c265f65722020.table.json",
+      "media/table/train/generations_80_4b80c243eb98aae94ab8.table.json"
+    ]
+  }
+]

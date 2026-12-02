@@ -1,0 +1,807 @@
+[
+  {
+    "id": "cktjvzxa",
+    "name": "offpolicy_clip_smoke-20261128-2314",
+    "seed": 1,
+    "state": "finished",
+    "rows": 11,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 2,
+      "eval/avg_format_rewards": 2,
+      "eval/avg_resp_len": 2,
+      "eval/avg_rewards": 2,
+      "eval/cutoff_rate": 2,
+      "train/avg_answer_rewards": 10,
+      "train/avg_format_rewards": 10,
+      "train/avg_rewards": 10,
+      "train/cutoff_rate": 10,
+      "train/generations": 1,
+      "train/loss": 10,
+      "train/raw_reward_mean": 10,
+      "train/raw_reward_std": 10
+    },
+    "tables": [
+      "media/table/train/generations_0_871e4b28f5271a8372ec.table.json"
+    ]
+  },
+  {
+    "id": "kcp9o72p",
+    "name": "offpolicy_gspo_smoke-20261128-2315",
+    "seed": 1,
+    "state": "finished",
+    "rows": 11,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 2,
+      "eval/avg_format_rewards": 2,
+      "eval/avg_resp_len": 2,
+      "eval/avg_rewards": 2,
+      "eval/cutoff_rate": 2,
+      "train/avg_answer_rewards": 10,
+      "train/avg_format_rewards": 10,
+      "train/avg_rewards": 10,
+      "train/cutoff_rate": 10,
+      "train/loss": 10,
+      "train/raw_reward_mean": 10,
+      "train/raw_reward_std": 10
+    },
+    "tables": [
+      "media/table/train/generations_0_77b12b04cdf3e03f1486.table.json"
+    ]
+  },
+  {
+    "id": "uwotxfqx",
+    "name": "offpolicy_clip-seed1-20261128-2354",
+    "seed": 1,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 190,
+      "train/cutoff_rate": 200,
+      "train/generations": 5,
+      "train/grad_norm": 190,
+      "train/importance_weight_clip_fraction": 190,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_871e4b28f5271a8372ec.table.json",
+      "media/table/train/generations_120_32bc3717d545934f5c48.table.json",
+      "media/table/train/generations_160_585b019184c7dc3f2560.table.json",
+      "media/table/train/generations_40_9c4efbe34b8d71aedf3c.table.json",
+      "media/table/train/generations_80_04c20471f185873afeb6.table.json"
+    ]
+  },
+  {
+    "id": "2wf1tgzt",
+    "name": "offpolicy_naive-seed1-20261128-2354",
+    "seed": 1,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 185,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 185,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_a3019649966ca688646e.table.json",
+      "media/table/train/generations_120_45fa213fdbd8a5aac584.table.json",
+      "media/table/train/generations_160_e629c02fd7108854f3b7.table.json",
+      "media/table/train/generations_40_994456a134be99c8f11d.table.json",
+      "media/table/train/generations_80_5018dfcdbfc921ef201e.table.json"
+    ]
+  },
+  {
+    "id": "6w8d5rre",
+    "name": "offpolicy_noclip-seed1-20261128-2354",
+    "seed": 1,
+    "state": "finished",
+    "rows": 93,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 10,
+      "eval/avg_format_rewards": 10,
+      "eval/avg_resp_len": 10,
+      "eval/avg_rewards": 10,
+      "eval/cutoff_rate": 10,
+      "train/avg_answer_rewards": 93,
+      "train/avg_format_rewards": 93,
+      "train/avg_rewards": 93,
+      "train/avg_token_entropy": 77,
+      "train/cutoff_rate": 93,
+      "train/generations": 3,
+      "train/grad_norm": 77,
+      "train/loss": 93,
+      "train/raw_reward_mean": 93,
+      "train/raw_reward_std": 93
+    },
+    "tables": [
+      "media/table/train/generations_0_871e4b28f5271a8372ec.table.json",
+      "media/table/train/generations_40_5272e77fad02229fb405.table.json",
+      "media/table/train/generations_80_c223e278feabe96a1e9b.table.json"
+    ]
+  },
+  {
+    "id": "ncyjujvx",
+    "name": "offpolicy_gspo-seed1-20261128-2354",
+    "seed": 1,
+    "state": "crashed",
+    "rows": 160,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 16,
+      "eval/avg_format_rewards": 16,
+      "eval/avg_resp_len": 16,
+      "eval/avg_rewards": 16,
+      "eval/cutoff_rate": 16,
+      "train/avg_answer_rewards": 160,
+      "train/avg_format_rewards": 160,
+      "train/avg_rewards": 160,
+      "train/avg_token_entropy": 150,
+      "train/cutoff_rate": 160,
+      "train/grad_norm": 150,
+      "train/importance_weight_clip_fraction": 150,
+      "train/loss": 160,
+      "train/raw_reward_mean": 160,
+      "train/raw_reward_std": 160
+    },
+    "tables": [
+      "media/table/train/generations_0_f639a4d4214f46130b75.table.json",
+      "media/table/train/generations_120_b04326c1346df99db259.table.json",
+      "media/table/train/generations_40_02f3c71bc7a9b1a2e832.table.json",
+      "media/table/train/generations_80_5986e0dd204418c0c8a1.table.json"
+    ]
+  },
+  {
+    "id": "28mal3og",
+    "name": "offpolicy_naive-seed2-20261129-0009",
+    "seed": 2,
+    "state": "finished",
+    "rows": 159,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 16,
+      "eval/avg_format_rewards": 16,
+      "eval/avg_resp_len": 16,
+      "eval/avg_rewards": 16,
+      "eval/cutoff_rate": 16,
+      "train/avg_answer_rewards": 159,
+      "train/avg_format_rewards": 159,
+      "train/avg_rewards": 159,
+      "train/avg_token_entropy": 155,
+      "train/cutoff_rate": 159,
+      "train/grad_norm": 155,
+      "train/loss": 159,
+      "train/raw_reward_mean": 159,
+      "train/raw_reward_std": 159
+    },
+    "tables": [
+      "media/table/train/generations_0_aa2da9fd07805821f959.table.json",
+      "media/table/train/generations_120_13f634cb52c6c3604987.table.json",
+      "media/table/train/generations_40_63d7c396842f63d0a12d.table.json",
+      "media/table/train/generations_80_8df6bddf19dfc6ee9534.table.json"
+    ]
+  },
+  {
+    "id": "4815kcez",
+    "name": "offpolicy_noclip-seed2-20261129-0014",
+    "seed": 2,
+    "state": "finished",
+    "rows": 173,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 18,
+      "eval/avg_format_rewards": 18,
+      "eval/avg_resp_len": 18,
+      "eval/avg_rewards": 18,
+      "eval/cutoff_rate": 18,
+      "train/avg_answer_rewards": 173,
+      "train/avg_format_rewards": 173,
+      "train/avg_rewards": 173,
+      "train/avg_token_entropy": 166,
+      "train/cutoff_rate": 173,
+      "train/grad_norm": 166,
+      "train/loss": 173,
+      "train/raw_reward_mean": 173,
+      "train/raw_reward_std": 173
+    },
+    "tables": [
+      "media/table/train/generations_0_f5297709669d3dbeb2db.table.json",
+      "media/table/train/generations_120_b6081f310390f8fea9cb.table.json",
+      "media/table/train/generations_160_f374caace0edc7fe0c25.table.json",
+      "media/table/train/generations_40_a3a776a635c21ba3aed7.table.json",
+      "media/table/train/generations_80_e4cdb6ac0d8164becc91.table.json"
+    ]
+  },
+  {
+    "id": "v6byqqbe",
+    "name": "offpolicy_clip-seed2-20261129-0015",
+    "seed": 2,
+    "state": "finished",
+    "rows": 171,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 18,
+      "eval/avg_format_rewards": 18,
+      "eval/avg_resp_len": 18,
+      "eval/avg_rewards": 18,
+      "eval/cutoff_rate": 18,
+      "train/avg_answer_rewards": 171,
+      "train/avg_format_rewards": 171,
+      "train/avg_rewards": 171,
+      "train/avg_token_entropy": 164,
+      "train/cutoff_rate": 171,
+      "train/generations": 5,
+      "train/grad_norm": 164,
+      "train/importance_weight_clip_fraction": 164,
+      "train/loss": 171,
+      "train/raw_reward_mean": 171,
+      "train/raw_reward_std": 171
+    },
+    "tables": [
+      "media/table/train/generations_0_f5297709669d3dbeb2db.table.json",
+      "media/table/train/generations_120_094dbfc619837604bb58.table.json",
+      "media/table/train/generations_160_17aac39b65bc8df3e198.table.json",
+      "media/table/train/generations_40_cdcaf2e9e5c89fab6fda.table.json",
+      "media/table/train/generations_80_f36f9fcdb6f93da30a0c.table.json"
+    ]
+  },
+  {
+    "id": "f5coujua",
+    "name": "offpolicy_gspo-seed2-20261129-0021",
+    "seed": 2,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 196,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 196,
+      "train/importance_weight_clip_fraction": 196,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_18cab109fc35a53586e5.table.json",
+      "media/table/train/generations_120_59ef6d2c1fe897bb5358.table.json",
+      "media/table/train/generations_160_1c279be3e153de27ea14.table.json",
+      "media/table/train/generations_40_8c59b5912b4057d1a9ec.table.json",
+      "media/table/train/generations_80_2a308e88457c9243850e.table.json"
+    ]
+  },
+  {
+    "id": "o8kjdowb",
+    "name": "offpolicy_naive-seed3-20261129-0031",
+    "seed": 3,
+    "state": "finished",
+    "rows": 9,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 1,
+      "eval/avg_format_rewards": 1,
+      "eval/avg_resp_len": 1,
+      "eval/avg_rewards": 1,
+      "eval/cutoff_rate": 1,
+      "train/avg_answer_rewards": 9,
+      "train/avg_format_rewards": 9,
+      "train/avg_rewards": 9,
+      "train/avg_token_entropy": 1,
+      "train/cutoff_rate": 9,
+      "train/grad_norm": 1,
+      "train/loss": 9,
+      "train/raw_reward_mean": 9,
+      "train/raw_reward_std": 9
+    },
+    "tables": [
+      "media/table/train/generations_0_402a3c958eba5f7493be.table.json"
+    ]
+  },
+  {
+    "id": "jl437m85",
+    "name": "offpolicy_noclip-seed3-20261129-0031",
+    "seed": 3,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 192,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 192,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_4f55e6a408fc6f8ab08a.table.json",
+      "media/table/train/generations_120_20a029b7c3f8fdb5dd11.table.json",
+      "media/table/train/generations_160_b31965fbe851e9cb4441.table.json",
+      "media/table/train/generations_40_ab9019b2c3078169272a.table.json",
+      "media/table/train/generations_80_d8621d9b058b979597c8.table.json"
+    ]
+  },
+  {
+    "id": "cyuo1ixs",
+    "name": "offpolicy_clip-seed3-20261129-0032",
+    "seed": 3,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 192,
+      "train/cutoff_rate": 200,
+      "train/generations": 5,
+      "train/grad_norm": 192,
+      "train/importance_weight_clip_fraction": 192,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_4f55e6a408fc6f8ab08a.table.json",
+      "media/table/train/generations_120_0f82a0ac62417380e77d.table.json",
+      "media/table/train/generations_160_0aefb3a9bd8c4f2cbf48.table.json",
+      "media/table/train/generations_40_a331c7dd28328f047049.table.json",
+      "media/table/train/generations_80_eaae72c198b9219a9fc1.table.json"
+    ]
+  },
+  {
+    "id": "1fiv8wn3",
+    "name": "offpolicy_gspo-seed3-20261129-0033",
+    "seed": 3,
+    "state": "finished",
+    "rows": 9,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 1,
+      "eval/avg_format_rewards": 1,
+      "eval/avg_resp_len": 1,
+      "eval/avg_rewards": 1,
+      "eval/cutoff_rate": 1,
+      "train/avg_answer_rewards": 9,
+      "train/avg_format_rewards": 9,
+      "train/avg_rewards": 9,
+      "train/avg_token_entropy": 4,
+      "train/cutoff_rate": 9,
+      "train/grad_norm": 4,
+      "train/importance_weight_clip_fraction": 4,
+      "train/loss": 9,
+      "train/raw_reward_mean": 9,
+      "train/raw_reward_std": 9
+    },
+    "tables": [
+      "media/table/train/generations_0_4f55e6a408fc6f8ab08a.table.json"
+    ]
+  },
+  {
+    "id": "g84qtqbo",
+    "name": "offpolicy_naive-seed4-20261129-0035",
+    "seed": 4,
+    "state": "finished",
+    "rows": 161,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 17,
+      "eval/avg_format_rewards": 17,
+      "eval/avg_resp_len": 17,
+      "eval/avg_rewards": 17,
+      "eval/cutoff_rate": 17,
+      "train/avg_answer_rewards": 161,
+      "train/avg_format_rewards": 161,
+      "train/avg_rewards": 161,
+      "train/avg_token_entropy": 153,
+      "train/cutoff_rate": 161,
+      "train/grad_norm": 153,
+      "train/loss": 161,
+      "train/raw_reward_mean": 161,
+      "train/raw_reward_std": 161
+    },
+    "tables": [
+      "media/table/train/generations_0_394cfabf42d35a51f2f2.table.json",
+      "media/table/train/generations_120_10e202ce600155d411bd.table.json",
+      "media/table/train/generations_160_489c1e2b615a2a2af085.table.json",
+      "media/table/train/generations_40_b17e63f5e7327403826d.table.json",
+      "media/table/train/generations_80_37cf0b03e97882c3836d.table.json"
+    ]
+  },
+  {
+    "id": "i7co7tqq",
+    "name": "offpolicy_noclip-seed4-20261129-0041",
+    "seed": 4,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 192,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 192,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_6c0f9de94b09ba389017.table.json",
+      "media/table/train/generations_120_b41598b70dad089ca5f2.table.json",
+      "media/table/train/generations_160_d9b3d6e505a235fdd556.table.json",
+      "media/table/train/generations_40_65687aae1c5097208a96.table.json",
+      "media/table/train/generations_80_d09cd7887598b6c7887a.table.json"
+    ]
+  },
+  {
+    "id": "tf2ty3nt",
+    "name": "offpolicy_clip-seed4-20261129-0050",
+    "seed": 4,
+    "state": "finished",
+    "rows": 138,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 14,
+      "eval/avg_format_rewards": 14,
+      "eval/avg_resp_len": 14,
+      "eval/avg_rewards": 14,
+      "eval/cutoff_rate": 14,
+      "train/avg_answer_rewards": 138,
+      "train/avg_format_rewards": 138,
+      "train/avg_rewards": 138,
+      "train/avg_token_entropy": 131,
+      "train/cutoff_rate": 138,
+      "train/generations": 4,
+      "train/grad_norm": 131,
+      "train/importance_weight_clip_fraction": 131,
+      "train/loss": 138,
+      "train/raw_reward_mean": 138,
+      "train/raw_reward_std": 138
+    },
+    "tables": [
+      "media/table/train/generations_0_394cfabf42d35a51f2f2.table.json",
+      "media/table/train/generations_120_9a7a33fb56f334d6607b.table.json",
+      "media/table/train/generations_40_61b27b0bc3f7655ff808.table.json",
+      "media/table/train/generations_80_1ba94427b40551ab6774.table.json"
+    ]
+  },
+  {
+    "id": "q7jwng4g",
+    "name": "offpolicy_gspo-seed4-20261129-0051",
+    "seed": 4,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 193,
+      "train/cutoff_rate": 200,
+      "train/generations": 5,
+      "train/grad_norm": 193,
+      "train/importance_weight_clip_fraction": 193,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_53e2b9af9ee525110313.table.json",
+      "media/table/train/generations_120_0833177d5aed3aadef13.table.json",
+      "media/table/train/generations_160_f1058fb593049cb94266.table.json",
+      "media/table/train/generations_40_b14a1c5a9bd56b029e53.table.json",
+      "media/table/train/generations_80_da1fe5bc970eb086d169.table.json"
+    ]
+  },
+  {
+    "id": "ioyfrjye",
+    "name": "offpolicy_gspo-seed1-20261129-0057",
+    "seed": 1,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 185,
+      "train/cutoff_rate": 200,
+      "train/generations": 5,
+      "train/grad_norm": 185,
+      "train/importance_weight_clip_fraction": 185,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_a3019649966ca688646e.table.json",
+      "media/table/train/generations_120_5e84785e830888c92c1e.table.json",
+      "media/table/train/generations_160_976a036a0ecc580a0612.table.json",
+      "media/table/train/generations_40_1d1c634e9df8d1c8a03b.table.json",
+      "media/table/train/generations_80_899455dda2e1e2c0db7e.table.json"
+    ]
+  },
+  {
+    "id": "hr07wcid",
+    "name": "offpolicy_naive-seed3-20261129-1024",
+    "seed": 3,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 50,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 50,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_fd58237fd871c0752c9c.table.json",
+      "media/table/train/generations_120_32c67bbee7021e25968e.table.json",
+      "media/table/train/generations_160_a4366607e5a78dcda4c8.table.json",
+      "media/table/train/generations_40_ca2a871ee25e16a53d52.table.json",
+      "media/table/train/generations_80_8fc1aa18c57e2c952d3e.table.json"
+    ]
+  },
+  {
+    "id": "x6t7mzkc",
+    "name": "offpolicy_naive-seed2-20261129-1024",
+    "seed": 2,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 105,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 105,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_f5297709669d3dbeb2db.table.json",
+      "media/table/train/generations_120_d8806e8ebe7c36ae6fb9.table.json",
+      "media/table/train/generations_160_037bc783091910aa802d.table.json",
+      "media/table/train/generations_40_43a45c85747de9597734.table.json",
+      "media/table/train/generations_80_5a64e3b83872a555f4c0.table.json"
+    ]
+  },
+  {
+    "id": "ndeuf6cf",
+    "name": "offpolicy_naive-seed4-20261129-1024",
+    "seed": 4,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 193,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 193,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_f0e382527fe4e2d8d697.table.json",
+      "media/table/train/generations_120_63a208fba4a523c1f94c.table.json",
+      "media/table/train/generations_160_0f91ce2c873e806618bd.table.json",
+      "media/table/train/generations_40_cabf2268f9c3e2422d0a.table.json",
+      "media/table/train/generations_80_3b1809a49e9d87a03c9d.table.json"
+    ]
+  },
+  {
+    "id": "2ijynr3p",
+    "name": "offpolicy_noclip-seed1-20261129-1024",
+    "seed": 1,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 114,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 114,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_6abe621d6e1ec511b165.table.json",
+      "media/table/train/generations_120_e082bfb203e0645c095d.table.json",
+      "media/table/train/generations_160_04d022c493f01ef5c18a.table.json",
+      "media/table/train/generations_40_0a537f7ac0c557eda5c9.table.json",
+      "media/table/train/generations_80_173c086dbcf2e2f0a963.table.json"
+    ]
+  },
+  {
+    "id": "jfox04ny",
+    "name": "offpolicy_noclip-seed2-20261129-1039",
+    "seed": 2,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 193,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 193,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_f5297709669d3dbeb2db.table.json",
+      "media/table/train/generations_120_f0150a1cccc57883fb43.table.json",
+      "media/table/train/generations_160_c209342c070ec9d572fc.table.json",
+      "media/table/train/generations_40_cb8d38d901dbaa68fd02.table.json",
+      "media/table/train/generations_80_c769734245d4ca57bb1d.table.json"
+    ]
+  },
+  {
+    "id": "81q4cpmj",
+    "name": "offpolicy_clip-seed2-20261129-1040",
+    "seed": 2,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 158,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 158,
+      "train/importance_weight_clip_fraction": 158,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_f5297709669d3dbeb2db.table.json",
+      "media/table/train/generations_120_f446d8358f274a75fc1f.table.json",
+      "media/table/train/generations_160_e16bf62196691e4c7136.table.json",
+      "media/table/train/generations_40_d5b105b79958fbd366be.table.json",
+      "media/table/train/generations_80_f646702fce5bed912c40.table.json"
+    ]
+  },
+  {
+    "id": "kq6363v8",
+    "name": "offpolicy_clip-seed4-20261129-1041",
+    "seed": 4,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 192,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 192,
+      "train/importance_weight_clip_fraction": 192,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_fc673a6d43e4ae497684.table.json",
+      "media/table/train/generations_120_c91f832d477689358858.table.json",
+      "media/table/train/generations_160_d8f5126610120cc40b68.table.json",
+      "media/table/train/generations_40_11d8f73005d9ffea1e58.table.json",
+      "media/table/train/generations_80_f906fca4857b2bfb231e.table.json"
+    ]
+  },
+  {
+    "id": "5ilyw9om",
+    "name": "offpolicy_gspo-seed3-20261129-1046",
+    "seed": 3,
+    "state": "finished",
+    "rows": 201,
+    "metric_counts": {
+      "eval/avg_answer_rewards": 21,
+      "eval/avg_format_rewards": 21,
+      "eval/avg_resp_len": 21,
+      "eval/avg_rewards": 21,
+      "eval/cutoff_rate": 21,
+      "train/avg_answer_rewards": 200,
+      "train/avg_format_rewards": 200,
+      "train/avg_rewards": 200,
+      "train/avg_token_entropy": 195,
+      "train/cutoff_rate": 200,
+      "train/grad_norm": 195,
+      "train/importance_weight_clip_fraction": 195,
+      "train/loss": 200,
+      "train/raw_reward_mean": 200,
+      "train/raw_reward_std": 200
+    },
+    "tables": [
+      "media/table/train/generations_0_a21cba42f49ca2721edc.table.json",
+      "media/table/train/generations_120_537eb52506385536ef75.table.json",
+      "media/table/train/generations_160_d1f4ee7f6768b27ca080.table.json",
+      "media/table/train/generations_40_78fa4cc838e1d7aa853d.table.json",
+      "media/table/train/generations_80_9eebc0857c42332b61f3.table.json"
+    ]
+  }
+]
